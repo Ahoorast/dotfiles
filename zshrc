@@ -1,6 +1,10 @@
 # Enable Powerlevel10k instant prompt. Should stay close to the top of ~/.zshrc.
 # Initialization code that may require console input (password prompts, [y/n]
 # confirmations, etc.) must go above this block; everything else may go below.
+# just in case setxkbmap -layout "us,ir" -option "grp:alt_shift_toggle" 
+# make displays the same thing
+# xrandr --output HDMI-1 --same-as eDP-1    
+
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
@@ -117,7 +121,7 @@ if [ "$0" = "/usr/sbin/lightdm-session" -a "$DESKTOP_SESSION" = "i3" ]; then
       export $(gnome-keyring-daemon -s)
 fi
 # my aliases
-alias nv="nvim"
+
 
 alias FUCK="/usr/libexec/xdg-desktop-portal -r"
 
@@ -126,11 +130,20 @@ alias copy="xclip -selection clipboard"
 
 # apps
 alias cf="/home/ahoora/.ialiastheseappimageorclistothingstotypeinterminal/cf_v1.0.0_linux_64/cf"
+alias nv="/home/ahoora/.ialiastheseappimageorclistothingstotypeinterminal/nvim-linux-x86_64/bin/nvim"
 alias nekoray="/home/ahoora/.ialiastheseappimageorclistothingstotypeinterminal/nekoray-3.24-2023-10-28-linux64/nekoray/launcher"
 alias discord="/home/ahoora/.ialiastheseappimageorclistothingstotypeinterminal/Discord/Discord"
 alias obsidian="/home/ahoora/.ialiastheseappimageorclistothingstotypeinterminal/Obsidian/Obsidian-1.6.5.AppImage"
 alias tvmode="xset -dpms; xset s off;"
+alias jel="/home/ahoora/.ialiastheseappimageorclistothingstotypeinterminal/ideaIU-2024.3.1.1/idea-IU-243.22562.218/bin/idea"
+alias jmeter="/home/ahoora/Downloads/apache-jmeter-5.6.3/bin/jmeter"
+alias docker="sudo docker"
+alias lazydocker="sudo /home/linuxbrew/.linuxbrew/bin/lazydocker"
+#
+export PATH="$PATH:/opt/nvim-linux-x86_64/bin"
 
+#
+#
 # tmux aliases
 alias tms="tmux new -s"
 alias tma="source ~/.scripts/tmuxer.sh"
@@ -175,3 +188,9 @@ bindkey -v
 #THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
 export SDKMAN_DIR="$HOME/.sdkman"
 [[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"
+___MY_VMOPTIONS_SHELL_FILE="${HOME}/.jetbrains.vmoptions.sh"; if [ -f "${___MY_VMOPTIONS_SHELL_FILE}" ]; then . "${___MY_VMOPTIONS_SHELL_FILE}"; fi
+
+[[ -s "/home/ahoora/.gvm/scripts/gvm" ]] && source "/home/ahoora/.gvm/scripts/gvm"
+
+eval "$(/home/linuxbrew/.linuxbrew/bin/brew shellenv)"
+alias x="echo hi"

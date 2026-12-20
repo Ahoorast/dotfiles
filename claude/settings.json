@@ -21,6 +21,48 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "[ \"${HERDR_ENV:-}\" = 1 ] && setsid -f python3 /home/tapsell/.claude/hooks/herdr-sections.py </dev/null >/dev/null 2>>\"${XDG_RUNTIME_DIR:-/tmp}/herdr-sections.log\"; exit 0"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Agent",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/tapsell/.claude/hooks/agent-via-herdr.sh",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/tapsell/.claude/hooks/herdr-agent-name.sh",
+            "timeout": 10
+          }
+        ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash /home/tapsell/.claude/hooks/ask-via-inbox.sh",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [

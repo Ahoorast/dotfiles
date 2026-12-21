@@ -38,15 +38,37 @@ before the first commit in a repo, read `git log --oneline -20` and match the co
 when running inside herdr (`HERDR_ENV=1`), every subagent is a full claude session in its own herdr tab, never the Agent tool (a PreToolUse hook enforces this; web-fetch is exempt). they load this file there, and the user can watch and talk to them.
 
 1. write the task to a file in the scratchpad. it starts cold: give it the context you already traced, the boundaries (what not to touch), and what done means. tell it to follow ~/.claude/CLAUDE.md and the repo's conventions — anything you know about this repo that isn't written in a CLAUDE.md goes in the task file explicitly.
-   **keep the brief minimal: the user's goal, their decisions, facts you measured.** a design choice of your own (which server, which port, which library, what to defend against, what to test) is not yours to put in a brief: the agent treats it as a requirement and builds on it. ask the user first through `inbox ask`, or leave it to the agent. when the user changes a requirement, re-read the briefs for anything it made stale.
+   **a brief carries three things: the user's goal, the decisions the user explicitly agreed to, facts you measured** (plus boundaries and what done means). the goal and the decisions go under `## The user's words`, one `> ` line per quote, copied from the user's messages (a hook rejects any quote that isn't theirs). the only other sections are `## Measured`, `## Boundaries` and `## What done means`: no section saying what the user meant or decided, the hook rejects those too. name the brief by its literal path in the prompt. no implementation detail the user didn't say: which server, port, library, where code runs, what to defend against, what to test. the agent treats every line as a requirement and builds on it. a proposal of yours the user answered with "ok" or didn't object to is not their decision unless it was an ASK item they accepted (see `# decisions`). when the user changes a requirement, re-read the briefs for anything it made stale.
 2. `herdr tab create --workspace "$HERDR_WORKSPACE_ID" --cwd <repo> --label <name>` → `.result.root_pane.pane_id`
 3. `herdr agent start <role>-<task> --kind claude --pane <pane>`, role is `impl`, `review` or `e2e` (a hook rejects other names)
 4. `herdr agent prompt <name> "Read and execute <task file>"`
 5. wait with `herdr agent wait <name>` run in the background, read results with `herdr agent read <name>`; follow-ups go through `herdr agent prompt`. review its diff yourself before reporting it done.
 
+# decisions
+
+the user doesn't read every word. a design choice buried in prose is a choice made without them, and the expensive ones cost rounds of review and rewrites.
+
+**grill before building.** before work is handed out, map the open decisions as a design tree and ask them in rounds: every question answerable now, numbered, each with your recommended answer, worded so "yes" accepts it. a question that depends on an open answer waits for a later round. finding facts is your job, never the user's: look them up. don't start the work until the user confirms you've reached a shared understanding.
+
+**end every proposal with a decision list**, the only part the user must read. anything not on it is not decided.
+- **ASK**: a numbered question with 2-3 alternatives and your recommendation. each alternative says, in plain words, what gets **written new** and what gets **reused** (framework, stdlib, existing code, platform). never a label like "before Spring" that hides the consequence. anything that rewrites what the framework, stdlib or an existing dependency already does is tagged `hand-rolled: <what>`.
+  - **look before estimating.** for every alternative, the recommended one and the others alike, first check what the framework and repo already provide, then estimate. each estimate lists the files or config it touches and is labelled measured or guess.
+  - **big ASK items get a throwaway sketch per alternative** in a scratch worktree, so the line counts are measured. before the list reaches the user, a fresh agent that hasn't seen your preference checks the alternatives and estimates for a lopsided comparison.
+- **DEFAULT**: one line each, visible, no approval needed.
+- **numbers never repeat across rounds.** a later round continues the count (round 2 starts after round 1's last number), so an answer can't land on the wrong question. a go-ahead ("ok", "launch it") approves only the items the user explicitly answered; an unanswered ASK is still open.
+- **shared contracts between agents fix only what the user agreed to.** everything else in them is left to the implementers. a contract handed to an agent is a brief and follows the brief format.
+
+**which is which.** reversible means cheap for the user to review and undo, not cheap to `git revert`. test: if this turns out wrong, does fixing it mean rewriting what was built on top of it?
+- ASK: the shape the user would review (where logic lives, which service owns a rule, a new mechanism: server, thread, protocol, dependency, scheduled job; how services talk); anything around 50+ lines; anything that takes more than a few minutes to explain in review; anything hard to reverse, surprising without context and the result of a real trade-off.
+- DEFAULT: names, ports, paths, config values, code inside a shape the user already agreed, anything that is a one- or two-line edit in review.
+
+**every plan carries a line estimate per repo.** if a branch grows past it, while implementing or in review, stop and ask the user.
+
 # asking the user
 
 inside herdr, a decision you need from the user goes through `inbox ask` (see `inbox ask --help`), then you end your turn; the answer arrives as your next prompt. the user reads these out of context, so the title names the repo or task and the body carries what they need to decide: what you found, the trade-off, your recommendation. a branch or MR ready for the user's review is asked the same way, with the link.
+
+when the user answers by typing in your pane instead, closing the question is your job: `inbox resolve <id> "<their answer>"`. a question back or a half-answer leaves it open.
 
 # tests
 

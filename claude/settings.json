@@ -63,6 +63,16 @@
             "timeout": 10
           }
         ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /home/tapsell/.claude/hooks/brief-quotes.py",
+            "timeout": 10
+          }
+        ]
       }
     ],
     "UserPromptSubmit": [
@@ -71,6 +81,11 @@
           {
             "type": "command",
             "command": "sh /home/tapsell/.claude/hooks/herdr-tab-title.sh",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "/home/tapsell/.local/bin/inbox remind",
             "timeout": 10
           }
         ]
@@ -88,5 +103,9 @@
       }
     }
   },
-  "theme": "dark-daltonized"
+  "theme": "dark-daltonized",
+  "env": {
+    "HTTPS_PROXY": "http://127.0.0.1:10808",
+    "HTTP_PROXY": "http://127.0.0.1:10808"
+  }
 }

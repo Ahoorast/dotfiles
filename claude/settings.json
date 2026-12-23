@@ -1,4 +1,8 @@
 {
+  "env": {
+    "HTTPS_PROXY": "http://127.0.0.1:10808",
+    "HTTP_PROXY": "http://127.0.0.1:10808"
+  },
   "model": "opus",
   "hooks": {
     "SessionStart": [
@@ -27,8 +31,8 @@
         "hooks": [
           {
             "type": "command",
-            "timeout": 10,
-            "command": "[ \"${HERDR_ENV:-}\" = 1 ] && setsid -f python3 /home/tapsell/.claude/hooks/herdr-sections.py </dev/null >/dev/null 2>>\"${XDG_RUNTIME_DIR:-/tmp}/herdr-sections.log\"; exit 0"
+            "command": "[ \"${HERDR_ENV:-}\" = 1 ] && setsid -f python3 /home/tapsell/.claude/hooks/herdr-sections.py </dev/null >/dev/null 2>>\"${XDG_RUNTIME_DIR:-/tmp}/herdr-sections.log\"; exit 0",
+            "timeout": 10
           }
         ]
       }
@@ -90,11 +94,20 @@
           }
         ]
       }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 /home/tapsell/.claude/hooks/ask-reached-inbox.py",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   },
-  "enabledPlugins": {
-    "ponytail@ponytail": true
-  },
+  "enabledPlugins": {},
   "extraKnownMarketplaces": {
     "ponytail": {
       "source": {
@@ -103,9 +116,5 @@
       }
     }
   },
-  "theme": "dark-daltonized",
-  "env": {
-    "HTTPS_PROXY": "http://127.0.0.1:10808",
-    "HTTP_PROXY": "http://127.0.0.1:10808"
-  }
+  "theme": "dark-daltonized"
 }

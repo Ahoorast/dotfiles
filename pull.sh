@@ -17,6 +17,8 @@ sync ~/.config/ghostty/ ghostty/
 sync ~/.config/systemd/user/hyprland-session.target systemd/user/
 sync ~/.config/herdr/config.toml herdr/
 sync ~/.claude/settings.json claude/
+# single quotes would stop $HOME from expanding in the hook commands
+sed -i -e "s#'$HOME\([^']*\)'#\$HOME\1#g" -e "s#$HOME#\$HOME#g" claude/settings.json
 sync ~/.claude/CLAUDE.md claude/
 sync ~/.claude/hooks/ claude/hooks/
 sync ~/.claude/skills/adversarial-review/ claude/skills/adversarial-review/

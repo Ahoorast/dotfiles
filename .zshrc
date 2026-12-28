@@ -92,6 +92,7 @@ export PATH="/opt/nvim/bin:$PATH"
 export PATH=$PATH:/usr/local/go/bin:$HOME/go/bin
 source ~/powerlevel10k/powerlevel10k.zsh-theme
 
+[[ -r ~/.zshrc.local ]] && source ~/.zshrc.local
 
 
 alias c="export HTTPS_PROXY=\"http://127.0.0.1:10808\";export HTTP_PROXY=\"http://127.0.0.1:10808\";claude;"
@@ -99,3 +100,7 @@ alias c="export HTTPS_PROXY=\"http://127.0.0.1:10808\";export HTTP_PROXY=\"http:
 # To customize prompt, run `p10k configure` or edit ~/.p10k.zsh.
 [[ ! -f ~/.p10k.zsh ]] || source ~/.p10k.zsh
 ___MY_VMOPTIONS_SHELL_FILE="${HOME}/.jetbrains.vmoptions.sh"; if [ -f "${___MY_VMOPTIONS_SHELL_FILE}" ]; then . "${___MY_VMOPTIONS_SHELL_FILE}"; fi
+
+#THIS MUST BE AT THE END OF THE FILE FOR SDKMAN TO WORK!!!
+export SDKMAN_DIR="$HOME/.sdkman"
+[[ -s "$HOME/.sdkman/bin/sdkman-init.sh" ]] && source "$HOME/.sdkman/bin/sdkman-init.sh"

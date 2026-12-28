@@ -29,3 +29,5 @@ iab strt
 \<CR>
 \return 0;<CR>
 \}<CR>
+
+map <F8> :w! <CR> :!clear && g++ % && time ./a.out <CR>

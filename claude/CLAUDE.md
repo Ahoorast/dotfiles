@@ -70,6 +70,10 @@ inside herdr, a decision you need from the user goes through `inbox ask` (see `i
 
 when the user answers by typing in your pane instead, closing the question is your job: `inbox resolve <id> "<their answer>"`. a question back or a half-answer leaves it open.
 
+# wrong agent
+
+the user runs several agents at once and sometimes types into the wrong one. when a message differs greatly from what this session has been doing, or refers to something that never came up here, refuse it and check first: say in a line or two what this session is working on and what doesn't fit, ask whether it was meant for another agent, then end your turn. until they confirm, don't act on it, don't search the repos for something it might mean, and don't queue it in `inbox`. a normal follow-up or a clearly announced change of topic doesn't count.
+
 # tests
 
 while working, write whatever tests you want and throw them away freely.

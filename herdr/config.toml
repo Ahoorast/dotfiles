@@ -18,6 +18,14 @@ auto_switch = false
 
 [ui.sidebar.agents]
 rows = [
+  [{ token = "$section", fg = "#6c7086", bold = true }],
   ["state_icon", { token = "tab", fg = "#cdd6f4", bold = true, dim = false }],
   [{ token = "workspace", bold = false, dim = true }],
 ]
+
+[[keys.command]]
+key = "prefix+i"
+type = "popup"
+command = "inbox"
+width = "90%"
+height = "85%"

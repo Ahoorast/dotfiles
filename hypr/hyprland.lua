@@ -63,6 +63,7 @@ hl.on("hyprland.start", function ()
   -- hl.exec_cmd("nm-applet")
   -- hl.exec_cmd("waybar & hyprpaper & firefox")
   hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/session-setup.sh")  -- start systemd user session (xdg-desktop-portal)
+  hl.exec_cmd("/usr/libexec/polkit-mate-authentication-agent-1")  -- GNOME ships a polkit agent, Hyprland does not; without one TUN/pkexec prompts never appear
   hl.exec_cmd("sh -c 'while :; do waybar >/dev/null 2>&1; sleep 1; done'")  -- waybar 0.15.0 segfaults in setCursor shortly after login; respawn it
   hl.exec_cmd(os.getenv("HOME") .. "/.config/hypr/battery-notify.sh")
   hl.exec_cmd("wl-paste --watch cliphist store")
